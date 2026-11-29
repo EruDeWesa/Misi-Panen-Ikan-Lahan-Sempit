@@ -1,0 +1,1102 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Misi Panen Ikan Lahan Sempit — Lab Maya Prakarya Kelas VII</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+  <!-- jsPDF & jsPDF-AutoTable versi tetap dari cdnjs.cloudflare.com -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js" defer></script>
+  <style>
+    :root {
+      --bg: #F4F9FB;
+      --surface: #FFFFFF;
+      --surface-soft: #E6F2F6;
+      --border: #CBE0E8;
+      --text: #0F2938;
+      --muted: #476577;
+      --primary: #0284C7;
+      --primary-hover: #0369A1;
+      --green: #059669;
+      --amber: #D97706;
+      --red: #DC2626;
+      --radius: 14px;
+      --font-size-base: 16px;
+    }
+    html { font-size: var(--font-size-base); scroll-behavior: smooth; }
+    html.font-large { --font-size-base: 18px; }
+    html.font-xl { --font-size-base: 20px; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(255,255,255,0.95);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+    }
+    .topbar-inner {
+      max-width: 1120px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+    .brand { font-family: "Bricolage Grotesque", system-ui, sans-serif; font-weight: 800; font-size: 1.2rem; letter-spacing: -0.02em; white-space: nowrap; }
+    .top-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 20px 16px 40px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    .soft-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    h1, h2, h3 { font-family: "Bricolage Grotesque", system-ui, sans-serif; margin: 0 0 8px; line-height: 1.18; letter-spacing: -0.02em; }
+    h1 { font-size: 2rem; font-weight: 800; }
+    .hero-split { display: grid; grid-template-columns: 1fr; gap: 20px; align-items: center; }
+    @media (min-width: 900px) { .hero-split { grid-template-columns: 5fr 7fr; } h1 { font-size: 2.35rem; } }
+    .hero-visual { width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: #E0F2FE; }
+    .hero-visual img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .mascot-avatar { width: 78px; height: 92px; border-radius: 12px; background: #fff; border: 1px solid #BAE6FD; padding: 4px; flex-shrink: 0; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+    .mascot-avatar img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .muted { color: var(--muted); font-size: 0.9rem; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      min-height: 44px; padding: 10px 18px; border-radius: 10px; border: 1px solid transparent;
+      font-weight: 600; font-size: 0.95rem; cursor: pointer; background: var(--primary); color: #fff;
+      transition: background 0.15s ease;
+    }
+    .btn:hover { background: var(--primary-hover); }
+    .btn-secondary { background: #fff; color: var(--text); border-color: var(--border); }
+    .btn-secondary:hover { background: var(--surface-soft); }
+    .btn-green { background: var(--green); }
+    .btn-green:hover { background: #047857; }
+    .btn-danger { background: var(--red); }
+    .btn-sm { min-height: 40px; padding: 6px 12px; font-size: 0.85rem; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .stepper { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-top: 12px; }
+    .step-btn {
+      min-height: 40px; padding: 6px 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--text);
+      font-size: 0.85rem; font-weight: 600; white-space: nowrap; cursor: pointer;
+    }
+    .step-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .step-btn.done { background: #ECFDF5; color: #065F46; border-color: #A7F3D0; }
+    .progress-track { width: 100%; height: 10px; background: var(--surface-soft); border-radius: 999px; overflow: hidden; margin: 10px 0; }
+    .progress-fill { height: 100%; background: var(--primary); transition: width 0.25s ease; }
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 768px) {
+      .grid-2 { grid-template-columns: 1fr 1fr; }
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+      .lab-grid { display: grid; grid-template-columns: 7fr 5fr; gap: 20px; align-items: start; }
+    }
+    label { display: block; font-weight: 600; font-size: 0.92rem; margin-bottom: 5px; }
+    input[type="text"], textarea, select {
+      width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
+      font-family: inherit; font-size: 0.95rem; color: var(--text); background: #fff;
+    }
+    input[type="range"] { width: 100%; accent-color: var(--primary); }
+    .mascot-box {
+      display: flex; gap: 14px; align-items: flex-start;
+      background: #F0F9FF; border: 1px solid #BAE6FD; border-radius: var(--radius); padding: 14px; margin-bottom: 18px;
+    }
+    .alert { padding: 12px 14px; border-radius: 10px; font-size: 0.9rem; font-weight: 500; margin-top: 12px; }
+    .alert-err { background: #FEF2F2; border: 1px solid #FECACA; color: #991B1B; }
+    .alert-ok { background: #ECFDF5; border: 1px solid #A7F3D0; color: #065F46; }
+    .alert-warn { background: #FFFBEB; border: 1px solid #FDE68A; color: #92400E; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    th, td { padding: 8px 6px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { color: var(--muted); font-weight: 600; }
+    .nav-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 18px; flex-wrap: wrap; }
+    .tabs { display: inline-flex; gap: 6px; background: var(--surface-soft); padding: 5px; border-radius: 10px; flex-wrap: wrap; }
+    .tab-btn { border: none; background: transparent; padding: 8px 12px; border-radius: 8px; font-weight: 600; cursor: pointer; color: var(--muted); min-height: 40px; }
+    .tab-btn.active { background: #fff; color: var(--text); }
+    .option-card {
+      width: 100%; text-align: left; padding: 12px; border-radius: 10px; border: 1px solid var(--border);
+      background: #fff; cursor: pointer; margin-bottom: 8px; font-size: 0.92rem; min-height: 44px;
+    }
+    .option-card.selected { background: #E0F2FE; border-color: var(--primary); font-weight: 600; }
+    .option-card.correct { background: #ECFDF5; border-color: var(--green); }
+    .option-card.wrong { background: #FEF2F2; border-color: var(--red); }
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15,41,56,0.5);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card { background: #fff; border-radius: 16px; max-width: 520px; width: 100%; padding: 20px; border: 1px solid var(--border); }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition-duration: 0.01ms !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <span class="brand">Misi Panen Ikan</span>
+      <div class="top-actions">
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-glossary">Kamus Istilah</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-refs">Fakta Sains</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-font">Huruf: Normal</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-mute">Suara: Aktif</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-reset">Mulai Ulang</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card" aria-label="Peta Progres Misi">
+      <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; align-items:center;">
+        <div>
+          <div class="muted" id="meta-line"></div>
+          <h2 style="margin:2px 0 0; font-size:1.1rem;" id="progress-title">Peta Misi Panen</h2>
+        </div>
+        <div class="mono" style="font-size:0.9rem;" id="score-summary"></div>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+      <div class="stepper" id="stepper"></div>
+    </section>
+
+    <div id="stage-root"></div>
+  </main>
+
+  <footer style="border-top:1px solid var(--border); background:#fff; padding:14px 16px; font-size:0.82rem; color:var(--muted);">
+    <div style="max-width:1120px; margin:0 auto; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+      <span>Media Pembelajaran STEM + Lab Maya · Prakarya Budi Daya SMP Kelas VII</span>
+      <span>Data tersimpan otomatis di peramban (localStorage)</span>
+    </div>
+  </footer>
+
+  <!-- Modal Kamus Istilah -->
+  <div class="modal-backdrop" id="modal-glossary" role="dialog" aria-modal="true" aria-labelledby="glossary-title">
+    <div class="modal-card" style="max-width:620px; max-height:85vh; display:flex; flex-direction:column;">
+      <h3 id="glossary-title">Kamus Istilah &amp; Singkatan</h3>
+      <input id="glossary-search" type="text" placeholder="Cari istilah (DO, pH, amonia, aerator)..." style="margin:8px 0 12px;">
+      <div id="glossary-list" style="overflow-y:auto; flex:1; padding-right:4px;"></div>
+      <div style="text-align:right; margin-top:14px;">
+        <button type="button" class="btn btn-sm" id="btn-close-glossary">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Fakta Sains -->
+  <div class="modal-backdrop" id="modal-refs" role="dialog" aria-modal="true" aria-labelledby="refs-title">
+    <div class="modal-card">
+      <h3 id="refs-title">Fakta Sains &amp; Sumber Rujukan</h3>
+      <ul id="refs-list" style="padding-left:18px; font-size:0.9rem;"></ul>
+      <div class="alert alert-warn" style="font-size:0.82rem;">
+        <strong>Catatan Simulasi:</strong> Angka DO, amonia, dan skor kesehatan merupakan data simulasi edukatif untuk mengamati arah hubungan antarvariabel di jenjang SMP.
+      </div>
+      <div style="text-align:right; margin-top:14px;">
+        <button type="button" class="btn btn-sm" id="btn-close-refs">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Konfirmasi Reset -->
+  <div class="modal-backdrop" id="modal-reset" role="dialog" aria-modal="true" aria-labelledby="reset-title">
+    <div class="modal-card">
+      <h3 id="reset-title">Mulai Ulang Misi?</h3>
+      <p class="muted">Semua jawaban dan data Lab Maya di perangkat ini akan dihapus dan kembali ke Misi 0.</p>
+      <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:16px;">
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-cancel-reset">Batal</button>
+        <button type="button" class="btn btn-danger btn-sm" id="btn-confirm-reset">Ya, Hapus &amp; Ulang</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  /**
+   * =========================================================================
+   * KONFIGURASI TERPUSAT (MUDAH DIEDIT GURU)
+   * Ubah nama sekolah, teks soal, batas simulasi, atau anggaran di objek ini.
+   * =========================================================================
+   */
+  const APP_CONFIG = {
+    appTitle: "Misi Panen Ikan Lahan Sempit",
+    subject: "Prakarya (Budi Daya)",
+    gradeLevel: "SMP / Kelas VII / Fase D",
+    duration: "2 JP (± 80 menit)",
+    defaultSchoolName: "SMP Negeri Harapan Nusantara",
+    objectives: [
+      "Mengidentifikasi jenis ikan konsumsi air tawar, jenis wadah budi daya, serta faktor kualitas air yang memengaruhi kesehatan ikan.",
+      "Menganalisis pengaruh volume air, padat tebar benih, dan kualitas air terhadap kesehatan ikan melalui eksperimen di lab maya.",
+      "Merancang sistem budi daya ikan konsumsi lahan sempit yang sehat, efisien, dan hemat biaya beserta perhitungan kebutuhan benih dan pakan."
+    ],
+    missions: [
+      { id: 0, label: "Mulai", title: "Pembuka & Identitas", badge: "Sahabat Kapten Bio", pts: 20 },
+      { id: 1, label: "Misi 1", title: "Temukan Masalah", badge: "Detektif Kolam", pts: 40 },
+      { id: 2, label: "Misi 2", title: "Pelajari Konsep", badge: "Penjelajah Air Tawar", pts: 60 },
+      { id: 3, label: "Misi 3", title: "Lab Maya", badge: "Ilmuwan Kolam", pts: 100 },
+      { id: 4, label: "Misi 4", title: "Olah Data", badge: "Analis Padat Tebar", pts: 70 },
+      { id: 5, label: "Misi 5", title: "Rancang Solusi", badge: "Arsitek Lahan Sempit", pts: 80 },
+      { id: 6, label: "Misi 6", title: "Simpulkan", badge: "Pemikir Reflektif", pts: 50 },
+      { id: 7, label: "Misi 7", title: "Evaluasi", badge: "Juragan Ikan Muda", pts: 100 },
+      { id: 8, label: "Rekap", title: "Rekap & Unduh PDF", badge: "Lulusan Misi Panen", pts: 0 }
+    ],
+    simBounds: { volMin: 40, volMax: 300, volStep: 10, fishMin: 10, fishMax: 250, fishStep: 5, feedMin: 1, feedMax: 7, feedStep: 0.5, minRecords: 3 },
+    budgetMax: 350000,
+    containers: [
+      { id: "budikdamber_2", name: "2 Unit Ember atau Galon Bekas (120 L efektif)", vol: 120, price: 150000 },
+      { id: "terpal_mini", name: "Kolam Terpal Mini 1×1×0,5 m (250 L efektif)", vol: 250, price: 185000 },
+      { id: "akuarium_kaca", name: "Akuarium Kaca 100 L (80 L efektif)", vol: 80, price: 260000 }
+    ],
+    speciesDesign: [
+      { id: "lele", name: "Benih Lele (Rp600/ekor)", price: 600 },
+      { id: "nila", name: "Benih Nila (Rp900/ekor)", price: 900 }
+    ],
+    feedDesign: [
+      { id: "pelet_2kg", name: "Pelet Apung 2 kg (Rp36.000)", price: 36000 },
+      { id: "pelet_4kg", name: "Pelet Apung 4 kg (Rp68.000)", price: 68000 }
+    ],
+    addonsDesign: [
+      { id: "aerator", name: "Pompa Aerator Mini + Selang (Rp55.000)", price: 55000 },
+      { id: "kangkung", name: "Paket Kangkung Akuaponik (Rp18.000)", price: 18000 },
+      { id: "probiotik", name: "Probiotik EM4 + Serokan (Rp25.000)", price: 25000 }
+    ],
+    quiz: [
+      {
+        id: 1,
+        q: "Sekolah memiliki sudut lahan 1,2 m × 1,2 m dengan anggaran terbatas. Ikan konsumsi apa yang paling tahan terhadap keterbatasan ruang dan oksigen rendah untuk pemula?",
+        opts: [
+          "Ikan Gurame karena pertumbuhannya paling cepat",
+          "Ikan Lele karena memiliki organ arborescent untuk mengambil oksigen udara",
+          "Ikan Nila karena tidak memerlukan oksigen terlarut",
+          "Ikan Patin ukuran induk agar langsung dipanen"
+        ],
+        ans: 1,
+        exp: "Ikan Lele memiliki organ pernapasan tambahan arborescent sehingga lebih toleran terhadap kadar oksigen terlarut rendah di wadah sempit."
+      },
+      {
+        id: 2,
+        q: "Siswa mengisi ember bervolume air efektif 60 liter dengan 45 ekor benih lele. Berapa padat tebarnya?",
+        opts: ["0,50 ekor/liter", "0,75 ekor/liter", "1,33 ekor/liter", "15,0 ekor/liter"],
+        ans: 1,
+        exp: "Padat Tebar = Jumlah Benih ÷ Volume Air = 45 ÷ 60 = 0,75 ekor/liter."
+      },
+      {
+        id: 3,
+        q: "Memberi pakan pelet berlebihan (6–7% bobot tubuh/hari) berdampak buruk pada air karena...",
+        opts: [
+          "Pelet menghasilkan oksigen terlalu banyak",
+          "Sisa pakan membusuk menjadi amonia (NH₃) beracun dan menguras oksigen terlarut",
+          "Padat tebar otomatis menurun",
+          "Ikan berhenti bernapas di air"
+        ],
+        ans: 1,
+        exp: "Sisa pakan yang tidak termakan membusuk di dasar wadah, menghasilkan amonia beracun dan menurunkan DO."
+      },
+      {
+        id: 4,
+        q: "Jika jumlah benih digandakan sementara volume air dan aerasi tetap sama, maka...",
+        opts: [
+          "Padat tebar naik, oksigen terlarut turun, dan amonia naik",
+          "Padat tebar turun, oksigen naik, dan amonia turun",
+          "Padat tebar tetap, ikan makin sehat",
+          "Oksigen dan amonia sama-sama naik"
+        ],
+        ans: 0,
+        exp: "Jumlah benih lebih banyak pada volume tetap memperbesar padat tebar sehingga konsumsi oksigen serta buangan amonia meningkat."
+      },
+      {
+        id: 5,
+        q: "Untuk memelihara 60 ekor benih Ikan Nila di kolam terpal 200 liter air agar sehat hingga panen, langkah paling tepat adalah...",
+        opts: [
+          "Mematikan aerator dan memberi pakan 7% tiap hari",
+          "Menambahkan 100 ekor lele di kolam yang sama",
+          "Memasang aerator menjaga DO ≥ 4,5 mg/L, pakan terukur ± 3%, dan ganti air berkala",
+          "Mengurangi air menjadi 50 liter"
+        ],
+        ans: 2,
+        exp: "Padat tebar 60 ÷ 200 = 0,30 ekor/L ideal untuk nila bila didukung aerator, pakan terukur ±3%, dan pergantian sebagian air rutin."
+      }
+    ],
+    references: [
+      "Kemendikbudristek — Buku Panduan Guru & Siswa Prakarya: Budi Daya SMP/MTs Kelas VII (Kurikulum Merdeka).",
+      "Kementerian Kelautan dan Perikanan (KKP) RI — Pedoman Teknis Budi Daya Ikan dalam Wadah Sederhana (Ember/Galon Bekas) & Kolam Terpal.",
+      "Standar Umum Kualitas Air Air Tawar: DO ideal ≥ 4–5 mg/L (Lele ≥ 3 mg/L), Amonia aman < 0,1 mg/L, pH 6,5–8,0."
+    ],
+    glossary: [
+      { term: "DO", full: "Dissolved Oxygen (Oksigen Terlarut)", desc: "Gas oksigen di air untuk pernapasan insang ikan. Ideal ≥ 5 mg/L (Lele toleran ≥ 3 mg/L, Nila ≥ 4,5 mg/L)." },
+      { term: "NH₃ (Amonia)", full: "Senyawa Nitrogen-Amonia", desc: "Zat beracun hasil pembusukan sisa pakan dan kotoran ikan. Aman < 0,10 mg/L; berbahaya > 0,25 mg/L." },
+      { term: "pH", full: "Potential of Hydrogen (Derajat Keasaman)", desc: "Skala keasaman air (0–14). Penulisan baku huruf p kecil dan H besar. Ideal kolam ikan: 6,5–8,0." },
+      { term: "mg/L", full: "Miligram per Liter", desc: "Satuan kadar zat terlarut dalam 1 liter air (setara ppm / bagian per sejuta)." },
+      { term: "Padat Tebar", full: "Kepadatan Benih per Volume Air", desc: "Rumus: Jumlah Benih ÷ Volume Air (satuan ekor/liter). Lele pemula ≤ 0,8 ek/L, Nila ≤ 0,4 ek/L." },
+      { term: "Aerator", full: "Pompa Gelembung Udara", desc: "Alat untuk meniupkan udara ke dasar air guna menambah oksigen terlarut (DO) dan sirkulasi." },
+      { term: "Akuaponik", full: "Akuakultur + Hidroponik", desc: "Budi daya ikan dipadu tanaman (misal kangkung) di atas wadah agar akar menyerap zat hara kotoran ikan." },
+      { term: "EM4 / Probiotik", full: "Effective Microorganisms 4", desc: "Bakteri baik pengurai sisa pakan & kotoran agar amonia tidak cepat melonjak." },
+      { term: "Arborescent", full: "Organ Pernapasan Tambahan Lele", desc: "Alat bantu napas ikan lele untuk menghirup oksigen langsung dari udara." },
+      { term: "Labirin", full: "Organ Pernapasan Tambahan Gurame", desc: "Selaput lipatan pada ikan gurame untuk mengambil oksigen udara permukaan." }
+    ]
+  };
+
+  const STORAGE_KEY = "misi_panen_ikan_mandiri_v1";
+
+  function todayId() {
+    return new Date().toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
+  }
+
+  function defaultState() {
+    return {
+      step: 0, unlocked: 0, points: 0, badges: [], fontScale: "normal", muted: false,
+      identity: { nama: "", kelas: "", absen: "", sekolah: APP_CONFIG.defaultSchoolName, tanggal: todayId() },
+      m1: { pertanyaan: "", dugaan: "" },
+      m2: { match: {}, ok: false, tab: "ikan" },
+      simInput: { species: "lele", vol: 80, fish: 40, feed: 3, aerator: false },
+      records: [],
+      m3: { bebas: "", terikat: "", kontrol: "", catatan: "" },
+      m4: { calc: "", verified: false, pola: "" },
+      m5: { wadah: "terpal_mini", ikan: "lele", benih: 100, pakan: "pelet_4kg", addons: ["kangkung"], alasan: "", prediksi: "" },
+      m6: { kesimpulan: "", kaitan: "", refleksi: "" },
+      m7: { picks: {}, submitted: false }
+    };
+  }
+
+  let state = defaultState();
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) state = Object.assign(defaultState(), JSON.parse(saved));
+  } catch (e) {}
+
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  /**
+   * MODEL ILMIAH SIMULASI LAB MAYA:
+   * D = N / V (ekor/L); DO dipengaruhi aerator, spesies, D, & pakan berlebih;
+   * NH3 dipengaruhi D, pakan berlebih, & sirkulasi aerator.
+   */
+  function runSim(inp) {
+    const D = Number((inp.fish / inp.vol).toFixed(2));
+    const baseDo = inp.aerator ? 7.8 : 5.5;
+    const kSpec = inp.species === "nila" ? 2.45 : 1.85;
+    const excessFeed = Math.max(0, inp.feed - 3.5);
+    const DO = Number(Math.max(0.8, Math.min(8.5, baseDo - kSpec * D - excessFeed * (0.28 + 0.18 * D))).toFixed(2));
+    const fAer = inp.aerator ? 0.82 : 1.0;
+    const NH3 = Number(Math.max(0.01, Math.min(0.85, ((0.038 * D + 0.014 * D * inp.feed) + 0.052 * Math.pow(excessFeed, 1.35)) * fAer)).toFixed(3));
+    const minDo = inp.species === "nila" ? 4.5 : 3.0;
+    const maxD = inp.species === "nila" ? 0.45 : 0.85;
+    let score = 100;
+    if (DO < minDo) score -= (minDo - DO) * (inp.species === "nila" ? 28 : 22);
+    if (NH3 > 0.1) score -= (NH3 - 0.1) * 175;
+    if (D > maxD) score -= (D - maxD) * 28;
+    if (inp.feed < 2) score -= (2 - inp.feed) * 14;
+    else if (inp.feed > 4) score -= (inp.feed - 4) * 8;
+    score = Math.round(Math.max(5, Math.min(100, score)));
+    let status = "sehat", statusLabel = "SEHAT & LINCAH";
+    if (score < 50 || DO < minDo - 1 || NH3 > 0.25) { status = "kritis"; statusLabel = "STRES BERAT / KRITIS"; }
+    else if (score < 78 || DO < minDo || NH3 > 0.1) { status = "waspada"; statusLabel = "WASPADA / MULAI STRES"; }
+    return { D, DO, NH3, score, status, statusLabel };
+  }
+
+  function tone(freq) {
+    if (state.muted) return;
+    try {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      const ctx = new Ctx();
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.frequency.value = freq;
+      g.gain.setValueAtTime(0.05, ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.1);
+      osc.connect(g); g.connect(ctx.destination);
+      osc.start(); osc.stop(ctx.currentTime + 0.1);
+    } catch (e) {}
+  }
+
+  function bangNilaHtml(msg) {
+    return `<div class="mascot-box">
+      <div class="mascot-avatar">
+        <img src="/assets/aistudio/Aquaculture_Learning_Mascot_with_Tablet_71bf8004.png" alt="Maskot Kapten Bio membawa tablet" onerror="this.style.display='none';this.parentElement.textContent='Kapten Bio';" />
+      </div>
+      <div><strong style="font-size:0.9rem; color:#0369A1;">Kapten Bio · Pembudi Daya Muda</strong><div style="margin-top:4px; font-size:0.95rem;">${msg}</div></div>
+    </div>`;
+  }
+
+  function drawChart(canvas, records) {
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    const W = canvas.width, H = canvas.height;
+    ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, W, H);
+    if (!records.length) return;
+    const pL = 56, pR = 56, pT = 42, pB = 54, cW = W - pL - pR, cH = H - pT - pB;
+    ctx.fillStyle = "#0F2938"; ctx.font = "bold 14px sans-serif";
+    ctx.fillText("Grafik Data Simulasi: Skor Kesehatan (%) & Oksigen DO (mg/L)", pL, 22);
+    ctx.strokeStyle = "#E2E8F0"; ctx.font = "11px monospace";
+    for (let i = 0; i <= 4; i++) {
+      const r = i / 4, y = pT + cH - r * cH;
+      ctx.beginPath(); ctx.moveTo(pL, y); ctx.lineTo(pL + cW, y); ctx.stroke();
+      ctx.fillStyle = "#476577"; ctx.textAlign = "right"; ctx.fillText(Math.round(r * 100) + "%", pL - 6, y + 4);
+      ctx.fillStyle = "#059669"; ctx.textAlign = "left"; ctx.fillText((r * 8).toFixed(1) + " mg/L", pL + cW + 6, y + 4);
+    }
+    const slot = cW / records.length, bW = Math.min(44, slot * 0.45);
+    const pts = [];
+    records.forEach((rec, i) => {
+      const cx = pL + slot * i + slot / 2;
+      const bH = (rec.score / 100) * cH, bY = pT + cH - bH;
+      ctx.fillStyle = rec.status === "sehat" ? "#0EA5E9" : rec.status === "waspada" ? "#F59E0B" : "#EF4444";
+      ctx.fillRect(cx - bW / 2, bY, bW, bH);
+      ctx.fillStyle = "#0F2938"; ctx.textAlign = "center"; ctx.fillText(rec.score + "%", cx, Math.max(pT + 12, bY - 5));
+      ctx.fillText("Uji #" + rec.trial, cx, pT + cH + 16);
+      ctx.fillStyle = "#476577"; ctx.fillText(rec.D + " ek/L", cx, pT + cH + 32);
+      pts.push({ x: cx, y: pT + cH - Math.min(1, rec.DO / 8) * cH });
+    });
+    ctx.strokeStyle = "#059669"; ctx.lineWidth = 2.5; ctx.beginPath();
+    pts.forEach((p, i) => i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
+    ctx.stroke();
+    pts.forEach(p => { ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(p.x, p.y, 4, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); });
+  }
+
+  function completeStage(id) {
+    const meta = APP_CONFIG.missions[id];
+    if (meta && !state.badges.includes(meta.badge)) {
+      state.badges.push(meta.badge);
+      state.points += meta.pts;
+    }
+    state.step = Math.min(8, id + 1);
+    state.unlocked = Math.max(state.unlocked, state.step);
+    tone(660);
+    saveState();
+    render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function renderHeader() {
+    document.getElementById("meta-line").textContent = `${APP_CONFIG.subject} · ${APP_CONFIG.gradeLevel} · ${APP_CONFIG.duration}`;
+    const pct = Math.round((state.unlocked / 8) * 100);
+    document.getElementById("progress-title").textContent = `Peta Misi Panen (${pct}% terbuka)`;
+    document.getElementById("score-summary").textContent = `${state.points} poin · ${state.badges.length} lencana`;
+    document.getElementById("progress-fill").style.width = pct + "%";
+
+    const stEl = document.getElementById("stepper");
+    stEl.innerHTML = APP_CONFIG.missions.map(m => {
+      const cls = state.step === m.id ? "step-btn active" : m.id < state.unlocked ? "step-btn done" : "step-btn";
+      const dis = m.id > state.unlocked ? "disabled" : "";
+      return `<button type="button" class="${cls}" data-step="${m.id}" ${dis}>${m.label}</button>`;
+    }).join("");
+    stEl.querySelectorAll("button[data-step]").forEach(btn => {
+      btn.onclick = () => {
+        const sid = Number(btn.getAttribute("data-step"));
+        if (sid <= state.unlocked) { state.step = sid; saveState(); render(); }
+      };
+    });
+  }
+
+  function esc(str) {
+    return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function render() {
+    saveState();
+    renderHeader();
+    const root = document.getElementById("stage-root");
+
+    if (state.step === 0) {
+      root.innerHTML = `
+        <div class="card">
+          <div class="hero-split">
+            <div>
+              <div class="muted">${APP_CONFIG.subject} · ${APP_CONFIG.gradeLevel}</div>
+              <h1 style="margin-top:6px;">Misi Panen Ikan <span style="color:#0284C7;">Lahan Sempit</span></h1>
+              <p class="muted">Lahan belakang sekolah sempit dan anggaran terbatas, namun kelasmu ingin memanen ikan konsumsi air tawar sehat bersama-sama!</p>
+            </div>
+            <div class="hero-visual">
+              <img src="/assets/aistudio/Aquaponics_STEM_Garden_Adventure_a4db4a0f.png" alt="Ilustrasi pembuka petualangan STEM budi daya ikan bersama Kapten Bio" onerror="this.style.display='none'" />
+            </div>
+          </div>
+          <div class="soft-box" style="margin-top:16px;">
+            <strong>Tujuan Pembelajaran:</strong>
+            <ol style="margin:6px 0 0; padding-left:20px;">${APP_CONFIG.objectives.map(o => `<li>${o}</li>`).join("")}</ol>
+          </div>
+        </div>
+        ${bangNilaHtml("Halo! Aku Kapten Bio. Isi identitasmu dulu ya supaya seluruh jawaban dan grafik Lab Maya bisa diunduh jadi PDF di akhir misi!")}
+        <div class="card">
+          <h2>Identitas Peserta Didik</h2>
+          <div class="grid-2" style="margin-top:12px;">
+            <div><label for="f-nama">Nama Lengkap *</label><input id="f-nama" type="text" value="${esc(state.identity.nama)}" placeholder="Contoh: Raka Pratama"></div>
+            <div><label for="f-kelas">Kelas *</label><input id="f-kelas" type="text" value="${esc(state.identity.kelas)}" placeholder="Contoh: VII-B"></div>
+            <div><label for="f-absen">No. Absen *</label><input id="f-absen" type="text" value="${esc(state.identity.absen)}" placeholder="Contoh: 14"></div>
+            <div><label for="f-sekolah">Nama Sekolah</label><input id="f-sekolah" type="text" value="${esc(state.identity.sekolah)}"></div>
+          </div>
+          <div id="m0-err"></div>
+          <div class="nav-row" style="justify-content:flex-end;">
+            <button type="button" class="btn" id="m0-next">Mulai Misi 1 →</button>
+          </div>
+        </div>`;
+      document.getElementById("f-nama").oninput = e => { state.identity.nama = e.target.value; saveState(); };
+      document.getElementById("f-kelas").oninput = e => { state.identity.kelas = e.target.value; saveState(); };
+      document.getElementById("f-absen").oninput = e => { state.identity.absen = e.target.value; saveState(); };
+      document.getElementById("f-sekolah").oninput = e => { state.identity.sekolah = e.target.value; saveState(); };
+      document.getElementById("m0-next").onclick = () => {
+        if (!state.identity.nama.trim() || !state.identity.kelas.trim() || !state.identity.absen.trim()) {
+          document.getElementById("m0-err").innerHTML = `<div class="alert alert-err">Mohon isi Nama, Kelas, dan Nomor Absen terlebih dahulu.</div>`;
+          return;
+        }
+        completeStage(0);
+      };
+    }
+
+    else if (state.step === 1) {
+      root.innerHTML = `
+        <div class="card">
+          <div class="muted">Misi 1 · Temukan Masalah</div>
+          <h2>Misteri Ikan Cepat Stres di Sudut Sekolah</h2>
+          <p>Di lahan sempit <strong>1,5 m × 1,5 m</strong>, kelas VII-A mengisi ember <strong>60 liter</strong> dengan <strong>150 ekor benih nila</strong> tanpa aerator dan menabur pelet banyak sekali. Tiga hari kemudian air keruh berbau dan ikan megap-megap di permukaan.</p>
+          <div class="alert alert-warn"><strong>Pertanyaan Pemantik:</strong> Mengapa benih terlalu padat dan pakan berlebih membuat ikan cepat stres?</div>
+        </div>
+        ${bangNilaHtml("Tuliskan pertanyaan penyelidikan dan dugaan awalmu (hipotesis). Nanti kita buktikan di Lab Maya!")}
+        <div class="card">
+          <label for="m1-q">1. Pertanyaan Penyelidikanmu *</label>
+          <textarea id="m1-q" rows="3" placeholder="Contoh: Bagaimana pengaruh jumlah benih dan volume air terhadap oksigen ikan?">${esc(state.m1.pertanyaan)}</textarea>
+          <label for="m1-h" style="margin-top:14px;">2. Dugaan Awal / Hipotesis *</label>
+          <textarea id="m1-h" rows="3" placeholder="Contoh: Saya menduga ikan kekurangan oksigen dan air beracun dari sisa pakan.">${esc(state.m1.dugaan)}</textarea>
+          <div style="margin-top:10px;"><button type="button" class="btn btn-secondary btn-sm" id="m1-hint-btn">Buka Petunjuk</button><div id="m1-hint-box"></div></div>
+          <div id="m1-err"></div>
+          <div class="nav-row">
+            <button type="button" class="btn btn-secondary" id="m1-back">← Kembali</button>
+            <button type="button" class="btn" id="m1-next">Lanjut Misi 2 →</button>
+          </div>
+        </div>`;
+      document.getElementById("m1-q").oninput = e => { state.m1.pertanyaan = e.target.value; saveState(); };
+      document.getElementById("m1-h").oninput = e => { state.m1.dugaan = e.target.value; saveState(); };
+      document.getElementById("m1-hint-btn").onclick = () => {
+        document.getElementById("m1-hint-box").innerHTML = `<div class="alert alert-warn">Petunjuk: Perhatikan 3 faktor utama — perbandingan jumlah ikan terhadap volume air (padat tebar), ketiadaan aerator (oksigen), dan sisa pelet membusuk (amonia).</div>`;
+      };
+      document.getElementById("m1-back").onclick = () => { state.step = 0; render(); };
+      document.getElementById("m1-next").onclick = () => {
+        if (state.m1.pertanyaan.trim().length < 10 || state.m1.dugaan.trim().length < 10) {
+          document.getElementById("m1-err").innerHTML = `<div class="alert alert-err">Isi pertanyaan dan dugaan awal minimal 10 karakter pada tiap kolom.</div>`;
+          return;
+        }
+        completeStage(1);
+      };
+    }
+
+    else if (state.step === 2) {
+      const tabContent = state.m2.tab === "ikan"
+        ? `<div class="grid-3">
+            <div class="soft-box"><h3>Ikan Lele</h3><p class="muted">Toleran O₂ rendah (≥ 3 mg/L) karena punya organ <em>arborescent</em>. Cocok di ember/galon bekas, panen ± 2,5–3 bulan.</p></div>
+            <div class="soft-box"><h3>Ikan Nila</h3><p class="muted">Butuh O₂ lebih tinggi (≥ 4,5 mg/L). Cocok di kolam terpal mini beraerator, panen ± 4–5 bulan.</p></div>
+            <div class="soft-box"><h3>Ikan Gurame</h3><p class="muted">Butuh ruang luas &amp; air stabil, masa panen lebih lama (± 6–8 bulan).</p></div>
+          </div>`
+        : state.m2.tab === "wadah"
+          ? `<div class="grid-3">
+              <div class="soft-box"><h3>Ember atau Galon Bekas (60–80 L)</h3><p class="muted">Sangat hemat biaya dan lahan, cocok untuk lele + kangkung akuaponik.</p></div>
+              <div class="soft-box"><h3>Kolam Terpal Mini (200–450 L)</h3><p class="muted">Lebih lega untuk panen bersama di sekolah, cocok untuk lele atau nila beraerator.</p></div>
+              <div class="soft-box"><h3>Akuarium (40–120 L)</h3><p class="muted">Mudah diamati dari samping, tetapi suhu cepat berubah &amp; mudah pecah di luar.</p></div>
+            </div>`
+          : `<div class="grid-2">
+              <div class="soft-box"><h3>Padat Tebar</h3><p class="mono" style="font-size:0.85rem;">D = Jumlah Benih ÷ Volume Air (ekor/L)</p><p class="muted">Terlalu padat memicu stres dan persaingan oksigen.</p></div>
+              <div class="soft-box"><h3>Oksigen (DO) &amp; Amonia (NH₃)</h3><p class="muted">Aerator menambah DO. Pakan berlebih membusuk menaikkan amonia beracun (&gt; 0,25 mg/L berbahaya).</p></div>
+            </div>`;
+
+      const pairs = [
+        { id: "p1", q: "Sisa pelet menumpuk dan membusuk di dasar ember.", ans: "amonia" },
+        { id: "p2", q: "Ikan nila megap-megap di permukaan air.", ans: "do" },
+        { id: "p3", q: "120 benih dimasukkan ke ember 60 liter.", ans: "padat" },
+        { id: "p4", q: "Ikan lele lebih tahan oksigen minim daripada nila.", ans: "arbo" }
+      ];
+      const opts = [
+        { k: "amonia", l: "Kenaikan kadar Amonia (NH₃) beracun" },
+        { k: "do", l: "Kekurangan Oksigen Terlarut (DO)" },
+        { k: "padat", l: "Padat tebar berlebih (2,0 ekor/liter)" },
+        { k: "arbo", l: "Memiliki organ pernapasan tambahan arborescent" }
+      ];
+
+      root.innerHTML = `
+        <div class="card">
+          <div class="muted">Misi 2 · Pelajari Konsep</div>
+          <h2>Kenali Ikan Konsumsi, Wadah &amp; Kualitas Air</h2>
+          <div class="tabs" style="margin:12px 0;">
+            <button type="button" class="tab-btn ${state.m2.tab==="ikan"?"active":""}" data-tab="ikan">1. Jenis Ikan</button>
+            <button type="button" class="tab-btn ${state.m2.tab==="wadah"?"active":""}" data-tab="wadah">2. Wadah</button>
+            <button type="button" class="tab-btn ${state.m2.tab==="air"?"active":""}" data-tab="air">3. Kualitas Air</button>
+          </div>
+          ${tabContent}
+        </div>
+        <div class="card">
+          <h3>Cek Pemahaman: Pasangkan Kasus &amp; Konsep</h3>
+          ${pairs.map((p, i) => `
+            <div class="soft-box" style="margin-top:10px;">
+              <label for="sel-${p.id}">${i+1}. ${p.q}</label>
+              <select id="sel-${p.id}" data-pid="${p.id}">
+                <option value="">-- Pilih konsep --</option>
+                ${opts.map(o => `<option value="${o.k}" ${state.m2.match[p.id]===o.k?"selected":""}>${o.l}</option>`).join("")}
+              </select>
+            </div>`).join("")}
+          <div style="margin-top:12px;"><button type="button" class="btn btn-green btn-sm" id="m2-check">Periksa Jawaban</button></div>
+          <div id="m2-fb">${state.m2.ok ? `<div class="alert alert-ok">Semua pasangan benar! Kamu siap masuk ke Lab Maya.</div>` : ""}</div>
+          <div class="nav-row">
+            <button type="button" class="btn btn-secondary" id="m2-back">← Kembali</button>
+            <button type="button" class="btn" id="m2-next">Masuk Lab Maya (Misi 3) →</button>
+          </div>
+        </div>`;
+      root.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { state.m2.tab = b.getAttribute("data-tab"); render(); });
+      root.querySelectorAll("select[data-pid]").forEach(s => s.onchange = () => { state.m2.match[s.getAttribute("data-pid")] = s.value; state.m2.ok = false; saveState(); });
+      document.getElementById("m2-check").onclick = () => {
+        const allOk = pairs.every(p => state.m2.match[p.id] === p.ans);
+        state.m2.ok = allOk; saveState();
+        document.getElementById("m2-fb").innerHTML = allOk
+          ? `<div class="alert alert-ok">Hebat! Keempat pasangan tepat.</div>`
+          : `<div class="alert alert-err">Masih ada pasangan yang keliru. Periksa kembali tab materi di atas!</div>`;
+      };
+      document.getElementById("m2-back").onclick = () => { state.step = 1; render(); };
+      document.getElementById("m2-next").onclick = () => {
+        if (!state.m2.ok) { document.getElementById("m2-fb").innerHTML = `<div class="alert alert-err">Klik Periksa Jawaban hingga semua benar terlebih dahulu.</div>`; return; }
+        completeStage(2);
+      };
+    }
+
+    else if (state.step === 3) {
+      const inp = state.simInput;
+      const out = runSim(inp);
+      const b = APP_CONFIG.simBounds;
+      const waterCol = out.NH3 > 0.25 ? "#8FA67B" : out.NH3 > 0.1 ? "#7EC4CF" : "#38BDF8";
+      const hPct = 32 + ((inp.vol - b.volMin) / (b.volMax - b.volMin)) * 52;
+      const topY = 210 - (hPct / 100) * 170;
+      const visFish = Math.min(20, Math.max(2, Math.round(inp.fish / 10)));
+      let fishSvg = "";
+      for (let i = 0; i < visFish; i++) {
+        const fx = 45 + ((i * 53) % 260);
+        const bias = out.status === "kritis" ? 0.15 : out.status === "waspada" ? 0.45 : 0.85;
+        const fy = Math.min(198, topY + 12 + ((i * 31) % Math.max(20, (200 - topY) * bias)));
+        fishSvg += `<ellipse cx="${fx}" cy="${fy}" rx="10" ry="${inp.species==="lele"?4:6}" fill="${inp.species==="lele"?"#334155":"#0369A1"}"/>`;
+      }
+      const stClass = out.status === "sehat" ? "alert-ok" : out.status === "waspada" ? "alert-warn" : "alert-err";
+
+      root.innerHTML = `
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+            <div><div class="muted">Misi 3 · Lab Maya (Data Simulasi)</div><h2>Simulasi Wadah Budi Daya Virtual</h2></div>
+            <div class="mono" style="font-size:0.88rem; font-weight:700;">Terekam: ${state.records.length} / min. ${b.minRecords}</div>
+          </div>
+          <div class="lab-grid" style="margin-top:14px;">
+            <div>
+              <div class="soft-box">
+                <svg viewBox="0 0 360 220" style="width:100%; background:#fff; border-radius:10px; border:1px solid var(--border);" role="img" aria-label="Visualisasi kolam virtual">
+                  <rect x="20" y="24" width="320" height="184" rx="8" fill="#F8FAFC" stroke="#475569" stroke-width="3"/>
+                  <rect x="22" y="${topY}" width="316" height="${206-topY}" fill="${waterCol}" opacity="0.72"/>
+                  <line x1="22" y1="${topY}" x2="338" y2="${topY}" stroke="#0284C7" stroke-width="2"/>
+                  <text x="30" y="${topY-6}" font-size="11" font-weight="bold" fill="#0F2938">Air: ${inp.vol} L</text>
+                  ${inp.aerator ? `<rect x="295" y="192" width="22" height="10" rx="3" fill="#334155"/><circle cx="306" cy="175" r="3" fill="#fff"/><circle cx="310" cy="152" r="2.5" fill="#fff"/><circle cx="303" cy="130" r="3" fill="#fff"/>` : ""}
+                  ${fishSvg}
+                </svg>
+                <div class="alert ${stClass}">
+                  <strong>Status: ${out.statusLabel}</strong> (Skor Kesehatan: ${out.score}%)
+                </div>
+                <div class="grid-3" style="margin-top:10px;">
+                  <div class="soft-box" style="background:#fff;"><div class="muted" style="font-size:0.75rem;">Padat Tebar</div><div class="mono"><strong>${out.D}</strong> ekor/L</div></div>
+                  <div class="soft-box" style="background:#fff;"><div class="muted" style="font-size:0.75rem;">Oksigen (DO)</div><div class="mono"><strong>${out.DO}</strong> mg/L</div></div>
+                  <div class="soft-box" style="background:#fff;"><div class="muted" style="font-size:0.75rem;">Amonia (NH₃)</div><div class="mono"><strong>${out.NH3}</strong> mg/L</div></div>
+                </div>
+              </div>
+            </div>
+            <div>
+              <div class="soft-box">
+                <label>Jenis Ikan</label>
+                <div class="tabs" style="width:100%; margin-bottom:12px;">
+                  <button type="button" class="tab-btn ${inp.species==="lele"?"active":""}" id="sp-lele" style="flex:1;">Lele</button>
+                  <button type="button" class="tab-btn ${inp.species==="nila"?"active":""}" id="sp-nila" style="flex:1;">Nila</button>
+                </div>
+                <label for="s-vol">Volume Air: <span class="mono">${inp.vol} liter</span></label>
+                <input id="s-vol" type="range" min="${b.volMin}" max="${b.volMax}" step="${b.volStep}" value="${inp.vol}">
+                <label for="s-fish" style="margin-top:10px;">Jumlah Benih: <span class="mono">${inp.fish} ekor</span></label>
+                <input id="s-fish" type="range" min="${b.fishMin}" max="${b.fishMax}" step="${b.fishStep}" value="${inp.fish}">
+                <label for="s-feed" style="margin-top:10px;">Takaran Pakan: <span class="mono">${inp.feed}% bobot/hari</span></label>
+                <input id="s-feed" type="range" min="${b.feedMin}" max="${b.feedMax}" step="${b.feedStep}" value="${inp.feed}">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-top:12px;">
+                  <span><strong>Aerator Udara:</strong> ${inp.aerator?"AKTIF":"MATI"}</span>
+                  <button type="button" class="btn btn-sm ${inp.aerator?"btn-green":"btn-secondary"}" id="btn-aer">${inp.aerator?"Matikan":"Nyalakan"}</button>
+                </div>
+                <button type="button" class="btn" id="btn-rec" style="width:100%; margin-top:14px;">+ Rekam Data ke Tabel</button>
+              </div>
+              <div class="alert alert-warn" style="font-size:0.8rem;">
+                <strong>Asumsi Simulasi:</strong> Suhu 27 °C &amp; pH 7,2 dijaga tetap; benih seragam ±7–9 cm; data merupakan simulasi edukatif.
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Tabel Rekam Data (Data Simulasi)</h3>
+          ${state.records.length === 0 ? `<p class="muted">Belum ada data. Rekam minimal 3 percobaan.</p>` : `
+            <div style="overflow-x:auto;"><table><thead><tr><th>Uji</th><th>Ikan</th><th>Vol</th><th>Benih</th><th>Pakan</th><th>Aerator</th><th>Padat Tebar</th><th>DO</th><th>NH₃</th><th>Status</th><th></th></tr></thead>
+            <tbody>${state.records.map(r => `<tr><td class="mono">#${r.trial}</td><td>${r.species}</td><td class="mono">${r.vol} L</td><td class="mono">${r.fish}</td><td class="mono">${r.feed}%</td><td>${r.aerator?"Aktif":"Mati"}</td><td class="mono">${r.D} ek/L</td><td class="mono">${r.DO}</td><td class="mono">${r.NH3}</td><td>${r.status.toUpperCase()}</td><td><button type="button" class="btn btn-secondary btn-sm" data-del="${r.id}">Hapus</button></td></tr>`).join("")}</tbody></table></div>`}
+        </div>
+        <div class="card">
+          <h3>Identifikasi Variabel &amp; Pengamatan</h3>
+          <div class="grid-3">
+            <div><label for="v-bebas">Variabel Bebas *</label><input id="v-bebas" type="text" value="${esc(state.m3.bebas)}" placeholder="Volume, benih, aerator"></div>
+            <div><label for="v-terikat">Variabel Terikat *</label><input id="v-terikat" type="text" value="${esc(state.m3.terikat)}" placeholder="DO, amonia, kesehatan"></div>
+            <div><label for="v-kontrol">Variabel Kontrol *</label><input id="v-kontrol" type="text" value="${esc(state.m3.kontrol)}" placeholder="Suhu 27 °C, pH 7,2"></div>
+          </div>
+          <label for="v-cat" style="margin-top:12px;">Catatan Pengamatan *</label>
+          <textarea id="v-cat" rows="3" placeholder="Tuliskan pola perubahan yang kamu amati...">${esc(state.m3.catatan)}</textarea>
+          <div id="m3-err"></div>
+          <div class="nav-row">
+            <button type="button" class="btn btn-secondary" id="m3-back">← Kembali</button>
+            <button type="button" class="btn" id="m3-next">Olah Data (Misi 4) →</button>
+          </div>
+        </div>`;
+
+      document.getElementById("sp-lele").onclick = () => { state.simInput.species = "lele"; render(); };
+      document.getElementById("sp-nila").onclick = () => { state.simInput.species = "nila"; render(); };
+      document.getElementById("s-vol").oninput = e => { state.simInput.vol = Number(e.target.value); render(); };
+      document.getElementById("s-fish").oninput = e => { state.simInput.fish = Number(e.target.value); render(); };
+      document.getElementById("s-feed").oninput = e => { state.simInput.feed = Number(e.target.value); render(); };
+      document.getElementById("btn-aer").onclick = () => { state.simInput.aerator = !state.simInput.aerator; render(); };
+      document.getElementById("btn-rec").onclick = () => {
+        const nextNum = state.records.length ? Math.max(...state.records.map(r => r.trial)) + 1 : 1;
+        state.records.push({ id: "r" + Date.now(), trial: nextNum, ...inp, ...out });
+        tone(520); render();
+      };
+      root.querySelectorAll("[data-del]").forEach(btn => btn.onclick = () => {
+        state.records = state.records.filter(r => r.id !== btn.getAttribute("data-del")); render();
+      });
+      document.getElementById("v-bebas").oninput = e => { state.m3.bebas = e.target.value; saveState(); };
+      document.getElementById("v-terikat").oninput = e => { state.m3.terikat = e.target.value; saveState(); };
+      document.getElementById("v-kontrol").oninput = e => { state.m3.kontrol = e.target.value; saveState(); };
+      document.getElementById("v-cat").oninput = e => { state.m3.catatan = e.target.value; saveState(); };
+      document.getElementById("m3-back").onclick = () => { state.step = 2; render(); };
+      document.getElementById("m3-next").onclick = () => {
+        if (state.records.length < b.minRecords) { document.getElementById("m3-err").innerHTML = `<div class="alert alert-err">Rekam minimal 3 percobaan terlebih dahulu.</div>`; return; }
+        if (!state.m3.bebas.trim() || !state.m3.terikat.trim() || !state.m3.kontrol.trim() || state.m3.catatan.trim().length < 10) {
+          document.getElementById("m3-err").innerHTML = `<div class="alert alert-err">Lengkapi seluruh kolom variabel dan catatan pengamatan.</div>`; return;
+        }
+        completeStage(3);
+      };
+    }
+
+    else if (state.step === 4) {
+      const r0 = state.records[0];
+      root.innerHTML = `
+        <div class="card">
+          <div class="muted">Misi 4 · Olah Data (Matematika)</div>
+          <h2>Hitung Padat Tebar &amp; Analisis Grafik</h2>
+          ${r0 ? `<div class="soft-box" style="margin:12px 0;">
+            <p>Hitung Padat Tebar Percobaan #${r0.trial}: <strong>${r0.fish} ekor ÷ ${r0.vol} liter</strong></p>
+            <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+              <input id="m4-c" type="text" style="max-width:160px;" value="${esc(state.m4.calc)}" placeholder="Contoh: 0,50">
+              <span>ekor/liter</span>
+              <button type="button" class="btn btn-green btn-sm" id="m4-check">Cek Hitungan</button>
+            </div>
+            <div id="m4-cfb">${state.m4.verified ? `<div class="alert alert-ok">Terverifikasi benar: ${r0.D} ekor/liter!</div>` : ""}</div>
+          </div>` : ""}
+          <div class="soft-box" style="background:#fff; overflow-x:auto;">
+            <canvas id="m4-canvas" width="680" height="320" style="max-width:100%; height:auto; display:block; margin:0 auto;"></canvas>
+          </div>
+          <label for="m4-pola" style="margin-top:16px;">Interpretasi Pola Hasil Percobaan *</label>
+          <textarea id="m4-pola" rows="4" placeholder="Jelaskan hubungan padat tebar, oksigen, dan kesehatan ikan dari grafikmu...">${esc(state.m4.pola)}</textarea>
+          <div id="m4-err"></div>
+          <div class="nav-row">
+            <button type="button" class="btn btn-secondary" id="m4-back">← Kembali</button>
+            <button type="button" class="btn" id="m4-next">Rancang Solusi (Misi 5) →</button>
+          </div>
+        </div>`;
+      drawChart(document.getElementById("m4-canvas"), state.records);
+      if (r0) {
+        document.getElementById("m4-c").oninput = e => { state.m4.calc = e.target.value; state.m4.verified = false; saveState(); };
+        document.getElementById("m4-check").onclick = () => {
+          const val = Number(state.m4.calc.replace(",", ".").trim());
+          if (!Number.isNaN(val) && Math.abs(val - r0.fish / r0.vol) <= 0.03) {
+            state.m4.verified = true; saveState();
+            document.getElementById("m4-cfb").innerHTML = `<div class="alert alert-ok">Tepat! ${r0.fish} ÷ ${r0.vol} = ${(r0.fish/r0.vol).toFixed(2)} ekor/liter.</div>`;
+          } else {
+            document.getElementById("m4-cfb").innerHTML = `<div class="alert alert-err">Belum tepat. Gunakan rumus: Jumlah Benih ÷ Volume Air.</div>`;
+          }
+        };
+      }
+      document.getElementById("m4-pola").oninput = e => { state.m4.pola = e.target.value; saveState(); };
+      document.getElementById("m4-back").onclick = () => { state.step = 3; render(); };
+      document.getElementById("m4-next").onclick = () => {
+        if (r0 && !state.m4.verified) { document.getElementById("m4-err").innerHTML = `<div class="alert alert-err">Cek hitungan padat tebar terlebih dahulu.</div>`; return; }
+        if (state.m4.pola.trim().length < 15) { document.getElementById("m4-err").innerHTML = `<div class="alert alert-err">Tuliskan interpretasi pola minimal 15 karakter.</div>`; return; }
+        completeStage(4);
+      };
+    }
+
+    else if (state.step === 5) {
+      const w = APP_CONFIG.containers.find(c => c.id === state.m5.wadah) || APP_CONFIG.containers[0];
+      const sp = APP_CONFIG.speciesDesign.find(s => s.id === state.m5.ikan) || APP_CONFIG.speciesDesign[0];
+      const pk = APP_CONFIG.feedDesign.find(f => f.id === state.m5.pakan) || APP_CONFIG.feedDesign[0];
+      const addCost = APP_CONFIG.addonsDesign.filter(a => state.m5.addons.includes(a.id)).reduce((s, a) => s + a.price, 0);
+      const total = w.price + sp.price * state.m5.benih + pk.price + addCost;
+      const sim = runSim({ species: sp.id, vol: w.vol, fish: state.m5.benih, feed: 3, aerator: state.m5.addons.includes("aerator") });
+      const okBudget = total <= APP_CONFIG.budgetMax;
+
+      root.innerHTML = `
+        <div class="card">
+          <div class="muted">Misi 5 · Rancang Solusi Lahan Sempit (Maks. Rp350.000)</div>
+          <h2>Desain Sistem Budi Daya Hemat Biaya</h2>
+          <div class="grid-2" style="margin-top:12px;">
+            <div>
+              <label for="d-wadah">1. Pilih Wadah</label>
+              <select id="d-wadah">${APP_CONFIG.containers.map(c => `<option value="${c.id}" ${c.id===w.id?"selected":""}>${c.name} — Rp${c.price.toLocaleString("id-ID")}</option>`).join("")}</select>
+              <label for="d-ikan" style="margin-top:10px;">2. Pilih Jenis Ikan</label>
+              <select id="d-ikan">${APP_CONFIG.speciesDesign.map(s => `<option value="${s.id}" ${s.id===sp.id?"selected":""}>${s.name}</option>`).join("")}</select>
+              <label for="d-benih" style="margin-top:10px;">3. Jumlah Benih: <span class="mono">${state.m5.benih} ekor</span></label>
+              <input id="d-benih" type="range" min="20" max="200" step="10" value="${state.m5.benih}">
+            </div>
+            <div>
+              <label for="d-pakan">4. Paket Pakan</label>
+              <select id="d-pakan">${APP_CONFIG.feedDesign.map(f => `<option value="${f.id}" ${f.id===pk.id?"selected":""}>${f.name}</option>`).join("")}</select>
+              <label style="margin-top:10px;">5. Komponen Pendukung</label>
+              ${APP_CONFIG.addonsDesign.map(a => `
+                <label style="font-weight:400; display:flex; gap:8px; align-items:center; margin-bottom:6px;">
+                  <input type="checkbox" data-add="${a.id}" ${state.m5.addons.includes(a.id)?"checked":""}> ${a.name}
+                </label>`).join("")}
+            </div>
+          </div>
+          <div class="alert ${okBudget && sim.status==="sehat" ? "alert-ok" : "alert-warn"}">
+            <strong>Total Biaya: Rp${total.toLocaleString("id-ID")}</strong> (${okBudget?"Masuk Anggaran":"Melebihi Rp350.000!"}) · Padat Tebar: <strong>${sim.D} ek/L</strong> · Status Simulasi: <strong>${sim.statusLabel}</strong>
+          </div>
+          <label for="d-alasan" style="margin-top:14px;">Alasan Teknis Desainmu *</label>
+          <textarea id="d-alasan" rows="3" placeholder="Mengapa desain ini cocok untuk lahan sempit dan anggaran sekolah?">${esc(state.m5.alasan)}</textarea>
+          <label for="d-pred" style="margin-top:12px;">Prediksi Keberhasilan &amp; Perawatan *</label>
+          <textarea id="d-pred" rows="2" placeholder="Bagaimana rencana perawatan hingga panen?">${esc(state.m5.prediksi)}</textarea>
+          <div id="m5-err"></div>
+          <div class="nav-row">
+            <button type="button" class="btn btn-secondary" id="m5-back">← Kembali</button>
+            <button type="button" class="btn" id="m5-next">Simpulkan (Misi 6) →</button>
+          </div>
+        </div>`;
+      document.getElementById("d-wadah").onchange = e => { state.m5.wadah = e.target.value; render(); };
+      document.getElementById("d-ikan").onchange = e => { state.m5.ikan = e.target.value; render(); };
+      document.getElementById("d-benih").oninput = e => { state.m5.benih = Number(e.target.value); render(); };
+      document.getElementById("d-pakan").onchange = e => { state.m5.pakan = e.target.value; render(); };
+      root.querySelectorAll("[data-add]").forEach(cb => cb.onchange = () => {
+        const id = cb.getAttribute("data-add");
+        state.m5.addons = cb.checked ? [...state.m5.addons, id] : state.m5.addons.filter(x => x !== id);
+        render();
+      });
+      document.getElementById("d-alasan").oninput = e => { state.m5.alasan = e.target.value; saveState(); };
+      document.getElementById("d-pred").oninput = e => { state.m5.prediksi = e.target.value; saveState(); };
+      document.getElementById("m5-back").onclick = () => { state.step = 4; render(); };
+      document.getElementById("m5-next").onclick = () => {
+        if (!okBudget) { document.getElementById("m5-err").innerHTML = `<div class="alert alert-err">Total biaya melebihi batas Rp350.000.</div>`; return; }
+        if (sim.status === "kritis") { document.getElementById("m5-err").innerHTML = `<div class="alert alert-err">Kondisi ikan pada rancangan masih KRITIS. Sesuaikan wadah, benih, atau aerator.</div>`; return; }
+        if (state.m5.alasan.trim().length < 15 || state.m5.prediksi.trim().length < 10) {
+          document.getElementById("m5-err").innerHTML = `<div class="alert alert-err">Lengkapi alasan desain dan prediksi keberhasilan.</div>`; return;
+        }
+        completeStage(5);
+      };
+    }
+
+    else if (state.step === 6) {
+      root.innerHTML = `
+        <div class="card">
+          <div class="muted">Misi 6 · Simpulkan &amp; Refleksi</div>
+          <h2>Kesimpulan Terhadap Hipotesis Awal</h2>
+          <div class="soft-box" style="margin:12px 0;"><strong>Dugaan Awalmu di Misi 1:</strong><br><em>"${esc(state.m1.dugaan)}"</em></div>
+          <label for="m6-k">1. Kesimpulan Akhir *</label>
+          <textarea id="m6-k" rows="3" placeholder="Apakah dugaan awalmu terbukti? Jelaskan...">${esc(state.m6.kesimpulan)}</textarea>
+          <label for="m6-h" style="margin-top:12px;">2. Kaitan dengan Kehidupan Sehari-hari *</label>
+          <textarea id="m6-h" rows="2" placeholder="Bagaimana penerapannya di rumah/lingkunganmu?">${esc(state.m6.kaitan)}</textarea>
+          <label for="m6-r" style="margin-top:12px;">3. Refleksi Diri *</label>
+          <textarea id="m6-r" rows="2" placeholder="Apa hal baru yang paling berkesan?">${esc(state.m6.refleksi)}</textarea>
+          <div id="m6-err"></div>
+          <div class="nav-row">
+            <button type="button" class="btn btn-secondary" id="m6-back">← Kembali</button>
+            <button type="button" class="btn" id="m6-next">Evaluasi Kuis (Misi 7) →</button>
+          </div>
+        </div>`;
+      document.getElementById("m6-k").oninput = e => { state.m6.kesimpulan = e.target.value; saveState(); };
+      document.getElementById("m6-h").oninput = e => { state.m6.kaitan = e.target.value; saveState(); };
+      document.getElementById("m6-r").oninput = e => { state.m6.refleksi = e.target.value; saveState(); };
+      document.getElementById("m6-back").onclick = () => { state.step = 5; render(); };
+      document.getElementById("m6-next").onclick = () => {
+        if (state.m6.kesimpulan.trim().length < 15 || state.m6.kaitan.trim().length < 10 || state.m6.refleksi.trim().length < 10) {
+          document.getElementById("m6-err").innerHTML = `<div class="alert alert-err">Lengkapi ketiga isian kesimpulan dan refleksi.</div>`; return;
+        }
+        completeStage(6);
+      };
+    }
+
+    else if (state.step === 7) {
+      const correct = APP_CONFIG.quiz.filter(q => state.m7.picks[q.id] === q.ans).length;
+      const score = Math.round((correct / APP_CONFIG.quiz.length) * 100);
+      root.innerHTML = `
+        <div class="card">
+          <div class="muted">Misi 7 · Evaluasi</div>
+          <h2>Kuis Juragan Ikan (5 Soal)</h2>
+          ${state.m7.submitted ? `<div class="alert alert-ok">Skor Evaluasi: <strong>${score} / 100</strong> (${correct} dari 5 benar)</div>` : ""}
+          ${APP_CONFIG.quiz.map((q, qi) => `
+            <div class="soft-box" style="margin-top:14px;">
+              <p><strong>${qi+1}. ${q.q}</strong></p>
+              ${q.opts.map((opt, oi) => {
+                let cls = "option-card";
+                if (state.m7.submitted) {
+                  if (oi === q.ans) cls += " correct";
+                  else if (state.m7.picks[q.id] === oi) cls += " wrong";
+                } else if (state.m7.picks[q.id] === oi) cls += " selected";
+                return `<button type="button" class="${cls}" data-qid="${q.id}" data-oi="${oi}" ${state.m7.submitted?"disabled":""}>${String.fromCharCode(65+oi)}. ${opt}</button>`;
+              }).join("")}
+              ${state.m7.submitted ? `<div class="muted" style="font-size:0.86rem; margin-top:6px;"><strong>Pembahasan:</strong> ${q.exp}</div>` : ""}
+            </div>`).join("")}
+          <div id="m7-err"></div>
+          <div class="nav-row">
+            <button type="button" class="btn btn-secondary" id="m7-back">← Kembali</button>
+            ${!state.m7.submitted
+              ? `<button type="button" class="btn btn-green" id="m7-submit">Kirim &amp; Lihat Skor</button>`
+              : `<button type="button" class="btn" id="m7-next">Lihat Rekap &amp; Unduh PDF →</button>`}
+          </div>
+        </div>`;
+      root.querySelectorAll("[data-qid]").forEach(b => b.onclick = () => {
+        state.m7.picks[Number(b.getAttribute("data-qid"))] = Number(b.getAttribute("data-oi"));
+        render();
+      });
+      document.getElementById("m7-back").onclick = () => { state.step = 6; render(); };
+      if (!state.m7.submitted) {
+        document.getElementById("m7-submit").onclick = () => {
+          const doneAll = APP_CONFIG.quiz.every(q => state.m7.picks[q.id] !== undefined);
+          if (!doneAll) { document.getElementById("m7-err").innerHTML = `<div class="alert alert-err">Jawab semua 5 soal terlebih dahulu.</div>`; return; }
+          state.m7.submitted = true; tone(780); render();
+        };
+      } else {
+        document.getElementById("m7-next").onclick = () => completeStage(7);
+      }
+    }
+
+    else if (state.step === 8) {
+      const correct = APP_CONFIG.quiz.filter(q => state.m7.picks[q.id] === q.ans).length;
+      const score = Math.round((correct / APP_CONFIG.quiz.length) * 100);
+      root.innerHTML = `
+        ${bangNilaHtml(`Selamat ${esc(state.identity.nama)}! Misi tuntas dengan total ${state.points} poin dan skor evaluasi ${score}/100. Unduh LKPD PDF-mu sekarang!`)}
+        <div class="card">
+          <h2>Rekap &amp; Unduh LKPD PDF</h2>
+          <div class="grid-3" style="margin:14px 0;">
+            <div class="soft-box"><div class="muted">Total Poin</div><div class="mono" style="font-size:1.4rem; font-weight:700;">${state.points}</div></div>
+            <div class="soft-box"><div class="muted">Skor Kuis</div><div class="mono" style="font-size:1.4rem; font-weight:700;">${score} / 100</div></div>
+            <div class="soft-box"><div class="muted">Lencana</div><div class="mono" style="font-size:1.4rem; font-weight:700;">${state.badges.length}</div></div>
+          </div>
+          <div class="soft-box" style="background:#fff; overflow-x:auto; margin-bottom:14px;">
+            <canvas id="m8-canvas" width="680" height="320" style="max-width:100%; height:auto; display:block; margin:0 auto;"></canvas>
+          </div>
+          <div class="nav-row">
+            <button type="button" class="btn btn-secondary" id="m8-back">← Kembali</button>
+            <button type="button" class="btn" id="m8-pdf">Unduh LKPD PDF</button>
+          </div>
+          <div id="m8-msg"></div>
+        </div>`;
+      drawChart(document.getElementById("m8-canvas"), state.records);
+      document.getElementById("m8-back").onclick = () => { state.step = 7; render(); };
+      document.getElementById("m8-pdf").onclick = () => exportPdf(score, correct);
+    }
+  }
+
+  function exportPdf(score, correct) {
+    if (!window.jspdf || !window.jspdf.jsPDF) {
+      document.getElementById("m8-msg").innerHTML = `<div class="alert alert-err">Library jsPDF sedang dimuat atau koneksi internet belum tersedia untuk CDN.</div>`;
+      return;
+    }
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF({ unit: "mm", format: "a4" });
+    let y = 18;
+    const mX = 16, cW = 178;
+    const checkPage = (h) => { if (y + h > 278) { doc.addPage(); y = 18; } };
+    const addText = (lbl, val) => {
+      doc.setFont("helvetica", "bold"); doc.setFontSize(9.5);
+      const ll = doc.splitTextToSize(lbl, cW); checkPage(ll.length * 4.5 + 8);
+      doc.text(ll, mX, y); y += ll.length * 4.5;
+      doc.setFont("helvetica", "normal"); doc.setFontSize(10);
+      const vl = doc.splitTextToSize(String(val || "-"), cW); checkPage(vl.length * 4.8 + 4);
+      doc.text(vl, mX, y); y += vl.length * 4.8 + 3;
+    };
+
+    doc.setFont("helvetica", "bold"); doc.setFontSize(14);
+    doc.text("LKPD DIGITAL — " + APP_CONFIG.appTitle.toUpperCase(), mX, y); y += 7;
+    doc.setFont("helvetica", "normal"); doc.setFontSize(10);
+    doc.text(`${APP_CONFIG.subject} (${APP_CONFIG.gradeLevel}) | Tanggal: ${state.identity.tanggal}`, mX, y); y += 8;
+
+    addText("Identitas Siswa", `${state.identity.nama} | Kelas ${state.identity.kelas} | Absen ${state.identity.absen} | ${state.identity.sekolah}`);
+    addText("Tujuan Pembelajaran", APP_CONFIG.objectives.map((o, i) => `${i+1}. ${o}`).join("\n"));
+    addText("Misi 1 — Pertanyaan Siswa", state.m1.pertanyaan);
+    addText("Misi 1 — Hipotesis Awal", state.m1.dugaan);
+    addText("Misi 3 — Variabel Percobaan (Bebas / Terikat / Kontrol)", `${state.m3.bebas} / ${state.m3.terikat} / ${state.m3.kontrol}`);
+    addText("Misi 3 — Catatan Pengamatan", state.m3.catatan);
+
+    if (doc.autoTable && state.records.length) {
+      checkPage(32);
+      doc.setFont("helvetica", "italic"); doc.setFontSize(8.5);
+      doc.text("Tabel Data Simulasi Lab Maya (Data Simulasi):", mX, y); y += 3;
+      doc.autoTable({
+        startY: y, margin: { left: mX, right: mX }, styles: { fontSize: 8 },
+        head: [["Uji", "Ikan", "Vol(L)", "Benih", "Pakan", "Aerator", "Padat Tebar", "DO", "NH3", "Status"]],
+        body: state.records.map(r => [`#${r.trial}`, r.species, r.vol, r.fish, `${r.feed}%`, r.aerator?"Aktif":"Mati", `${r.D} ek/L`, r.DO, r.NH3, r.status.toUpperCase()])
+      });
+      y = doc.lastAutoTable.finalY + 7;
+    }
+
+    addText("Misi 4 — Hitung Padat Tebar & Interpretasi Pola", `${state.m4.calc} ekor/L | ${state.m4.pola}`);
+    const cv = document.getElementById("m8-canvas");
+    if (cv) {
+      checkPage(72);
+      doc.addImage(cv.toDataURL("image/png"), "PNG", mX, y, cW, (cW * 320) / 680);
+      y += (cW * 320) / 680 + 6;
+    }
+    addText("Misi 5 — Rancangan Solusi & Alasan", `Wadah: ${state.m5.wadah}, Ikan: ${state.m5.ikan} (${state.m5.benih} ekor), Pakan: ${state.m5.pakan}. Alasan: ${state.m5.alasan}. Prediksi: ${state.m5.prediksi}`);
+    addText("Misi 6 — Kesimpulan, Kaitan & Refleksi", `${state.m6.kesimpulan} | ${state.m6.kaitan} | ${state.m6.refleksi}`);
+    addText("Misi 7 & Capaian Akhir", `Skor Kuis: ${score}/100 (${correct}/5 benar) | Total Poin: ${state.points} | Lencana: ${state.badges.join(", ")}`);
+
+    const safe = (state.identity.nama || "Siswa").trim().replace(/[^a-zA-Z0-9_-]+/g, "_");
+    doc.save(`LKPD_BudiDayaIkan_${safe}.pdf`);
+    document.getElementById("m8-msg").innerHTML = `<div class="alert alert-ok">PDF LKPD_BudiDayaIkan_${safe}.pdf berhasil diunduh!</div>`;
+  }
+
+  // Event global header & modals
+  function renderGlossaryList(filterText) {
+    const q = (filterText || "").toLowerCase().trim();
+    const list = APP_CONFIG.glossary.filter(g => !q || g.term.toLowerCase().includes(q) || g.full.toLowerCase().includes(q) || g.desc.toLowerCase().includes(q));
+    document.getElementById("glossary-list").innerHTML = list.length
+      ? list.map(g => `<div class="soft-box" style="margin-bottom:8px;"><strong>${g.term}</strong> <span class="muted">· ${g.full}</span><div style="font-size:0.88rem; margin-top:3px;">${g.desc}</div></div>`).join("")
+      : `<p class="muted">Istilah tidak ditemukan.</p>`;
+  }
+  renderGlossaryList("");
+  document.getElementById("glossary-search").oninput = e => renderGlossaryList(e.target.value);
+  document.getElementById("btn-glossary").onclick = () => document.getElementById("modal-glossary").classList.add("open");
+  document.getElementById("btn-close-glossary").onclick = () => document.getElementById("modal-glossary").classList.remove("open");
+  document.getElementById("refs-list").innerHTML = APP_CONFIG.references.map(r => `<li style="margin-bottom:6px;">${r}</li>`).join("");
+  document.getElementById("btn-refs").onclick = () => document.getElementById("modal-refs").classList.add("open");
+  document.getElementById("btn-close-refs").onclick = () => document.getElementById("modal-refs").classList.remove("open");
+  document.getElementById("btn-reset").onclick = () => document.getElementById("modal-reset").classList.add("open");
+  document.getElementById("btn-cancel-reset").onclick = () => document.getElementById("modal-reset").classList.remove("open");
+  document.getElementById("btn-confirm-reset").onclick = () => {
+    try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+    state = defaultState();
+    document.getElementById("modal-reset").classList.remove("open");
+    render();
+  };
+  document.getElementById("btn-font").onclick = () => {
+    const order = ["normal", "large", "xl"];
+    state.fontScale = order[(order.indexOf(state.fontScale) + 1) % order.length];
+    document.documentElement.classList.remove("font-large", "font-xl");
+    if (state.fontScale === "large") document.documentElement.classList.add("font-large");
+    if (state.fontScale === "xl") document.documentElement.classList.add("font-xl");
+    document.getElementById("btn-font").textContent = state.fontScale === "normal" ? "Huruf: Normal" : state.fontScale === "large" ? "Huruf: Besar" : "Huruf: Ekstra";
+    saveState();
+  };
+  document.getElementById("btn-mute").onclick = () => {
+    state.muted = !state.muted;
+    document.getElementById("btn-mute").textContent = state.muted ? "Suara: Mati" : "Suara: Aktif";
+    saveState();
+  };
+
+  render();
+  </script>
+</body>
+</html>
