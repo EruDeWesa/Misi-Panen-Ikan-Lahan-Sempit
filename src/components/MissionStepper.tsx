@@ -35,7 +35,7 @@ export const MissionStepper: React.FC<MissionStepperProps> = ({
             {APP_CONFIG.subject} · {APP_CONFIG.gradeLevel} · {APP_CONFIG.duration}
           </p>
           <h2 className="font-display text-base sm:text-lg font-bold text-[#0F2938]">
-            Peta Misi Panen ({progressPercent}% terbuka)
+            Peta Misi Budidaya ({progressPercent}% terbuka)
           </h2>
         </div>
 

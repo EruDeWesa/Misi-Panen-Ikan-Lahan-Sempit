@@ -62,7 +62,7 @@ export const Mission8RecapPdf: React.FC<Mission8RecapPdfProps> = ({
 
       <BangNilaMascot
         mood="excited"
-        message={`Selamat, ${state.identity.nama}! Kamu telah menuntaskan seluruh Misi Panen Ikan Lahan Sempit dengan capaian level "${currentLevel.title}". Unduh LKPD PDF-mu untuk dikumpulkan ke guru!`}
+        message={`Selamat, ${state.identity.nama}! Kamu telah menuntaskan seluruh Misi Budidaya Ikan Lahan Sempit dengan capaian level "${currentLevel.title}". Unduh LKPD PDF-mu untuk dikumpulkan ke guru!`}
       />
 
       {/* Ringkasan Capaian & Lencana */}

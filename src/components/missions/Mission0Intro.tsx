@@ -46,9 +46,9 @@ export const Mission0Intro: React.FC<Mission0IntroProps> = ({
             </p>
             <h1
               id="hero-mission-title"
-              className="mt-2 font-display font-['Bricolage_Grotesque',sans-serif] text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#0F2938] leading-[1.08] tracking-tight text-balance drop-shadow-[0_1px_2px_rgba(15,41,56,0.14)]"
+              className="mt-2 font-display font-['Bricolage_Grotesque',sans-serif] text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#0F2938] leading-[1.08] tracking-tight text-balance drop-shadow-sm"
             >
-              Misi Panen Ikan{' '}
+              Misi Budidaya Ikan{' '}
               <span className="text-[#0284C7]">Lahan Sempit</span>
             </h1>
             <p className="mt-3 text-sm sm:text-base text-[#476577] leading-relaxed">

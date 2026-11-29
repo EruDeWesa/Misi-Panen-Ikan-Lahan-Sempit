@@ -5,12 +5,18 @@
  */
 
 export const APP_CONFIG = {
-  appTitle: 'Misi Panen Ikan Lahan Sempit',
+  appTitle: 'Misi Budidaya Ikan Lahan Sempit',
   subject: 'Prakarya (Budi Daya)',
   gradeLevel: 'SMP / Kelas VII / Fase D',
   duration: '2 JP (± 80 menit)',
-  defaultSchoolName: 'SMP Negeri Harapan Nusantara',
+  defaultSchoolName: 'SMPN 1 Jelbuk',
   mascotName: 'Kapten Bio',
+  developer: {
+    name: 'Heru Dwi Setiawan, S.AB., M.M., Gr',
+    school: 'SMPN 1 Jelbuk',
+    district: 'Jelbuk',
+    regency: 'Jember',
+  },
 
   learningObjectives: [
     'Mengidentifikasi jenis ikan konsumsi air tawar, jenis wadah budi daya, serta faktor kualitas air yang memengaruhi kesehatan ikan.',
@@ -27,7 +33,7 @@ export const APP_CONFIG = {
     { id: 5, shortLabel: 'Misi 5', title: 'Rancang Solusi', badge: 'Arsitek Lahan Sempit', points: 80 },
     { id: 6, shortLabel: 'Misi 6', title: 'Simpulkan', badge: 'Pemikir Reflektif', points: 50 },
     { id: 7, shortLabel: 'Misi 7', title: 'Evaluasi', badge: 'Juragan Ikan Muda', points: 100 },
-    { id: 8, shortLabel: 'Rekap', title: 'Rekap & Unduh PDF', badge: 'Lulusan Misi Panen', points: 0 },
+    { id: 8, shortLabel: 'Rekap', title: 'Rekap & Unduh PDF', badge: 'Lulusan Misi Budidaya', points: 0 },
   ],
 
   simulationParams: {

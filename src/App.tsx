@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Award, BookOpen, X } from 'lucide-react';
+import { Award, BookOpen, GraduationCap, X } from 'lucide-react';
 import { APP_CONFIG } from './config/appConfig';
 import { AppState, FontScale, LabRecord } from './types';
 import { playTone } from './utils/sound';
@@ -114,6 +114,7 @@ export default function App() {
   const [state, setState] = useState<AppState>(() => loadSavedState());
   const [showGlossary, setShowGlossary] = useState(false);
   const [showReferences, setShowReferences] = useState(false);
+  const [showDeveloper, setShowDeveloper] = useState(false);
   const [showResetModal, setShowResetModal] = useState(false);
   const [badgeToast, setBadgeToast] = useState<string | null>(null);
 
@@ -334,11 +335,17 @@ export default function App() {
       </main>
 
       <footer className="border-t border-[#CBE0E8] bg-white py-4 px-4 sm:px-6 text-xs text-[#476577]">
-        <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
-          <span>
-            {APP_CONFIG.appTitle} · {APP_CONFIG.subject} ({APP_CONFIG.gradeLevel})
-          </span>
-          <div className="flex items-center gap-4">
+        <div className="max-w-6xl mx-auto flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+          <div className="space-y-0.5">
+            <p className="font-medium text-[#0F2938]">
+              {APP_CONFIG.appTitle} · {APP_CONFIG.subject} ({APP_CONFIG.gradeLevel})
+            </p>
+            <p>
+              Pengembang: {APP_CONFIG.developer.name} · {APP_CONFIG.developer.school}, Kec.{' '}
+              {APP_CONFIG.developer.district}, Kab. {APP_CONFIG.developer.regency}
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-4">
             <button
               type="button"
               onClick={() => setShowGlossary(true)}
@@ -353,9 +360,16 @@ export default function App() {
             >
               Fakta Sains &amp; Sumber Rujukan
             </button>
+            <button
+              type="button"
+              onClick={() => setShowDeveloper(true)}
+              className="hover:text-[#0284C7] underline"
+            >
+              Profil Pengembang
+            </button>
             <a
               href="/misi-panen-ikan-mandiri.html"
-              download="Misi_Panen_Ikan_Lahan_Sempit_Mandiri.html"
+              download="Misi_Budidaya_Ikan_Lahan_Sempit_Mandiri.html"
               className="hover:text-[#0284C7] underline"
             >
               Unduh Versi HTML Mandiri
@@ -419,6 +433,77 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setShowReferences(false)}
+                className="px-5 py-2.5 rounded-xl bg-[#0284C7] text-white text-sm font-semibold min-h-[42px]"
+              >
+                Tutup
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Modal Profil Pengembang */}
+      {showDeveloper && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="dev-modal-title"
+          className="fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4"
+        >
+          <div className="bg-white border border-[#CBE0E8] rounded-2xl max-w-md w-full p-6 space-y-4">
+            <div className="flex items-center justify-between gap-3">
+              <div className="flex items-center gap-2">
+                <GraduationCap className="w-5 h-5 text-[#0284C7]" aria-hidden="true" />
+                <h2 id="dev-modal-title" className="font-display text-lg font-bold text-[#0F2938]">
+                  Identitas Pengembang Media
+                </h2>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowDeveloper(false)}
+                aria-label="Tutup jendela profil pengembang"
+                className="p-2 rounded-lg hover:bg-slate-100"
+              >
+                <X className="w-4 h-4" aria-hidden="true" />
+              </button>
+            </div>
+
+            <dl className="bg-[#F4F9FB] border border-[#CBE0E8] rounded-xl p-4 space-y-2.5 text-sm">
+              <div className="flex flex-col sm:flex-row sm:justify-between gap-0.5">
+                <dt className="text-[#476577]">Nama Pengembang</dt>
+                <dd className="font-semibold text-[#0F2938] sm:text-right">
+                  {APP_CONFIG.developer.name}
+                </dd>
+              </div>
+              <div className="border-t border-[#CBE0E8]/70 pt-2 flex flex-col sm:flex-row sm:justify-between gap-0.5">
+                <dt className="text-[#476577]">Asal Sekolah</dt>
+                <dd className="font-semibold text-[#0F2938] sm:text-right">
+                  {APP_CONFIG.developer.school}
+                </dd>
+              </div>
+              <div className="border-t border-[#CBE0E8]/70 pt-2 flex flex-col sm:flex-row sm:justify-between gap-0.5">
+                <dt className="text-[#476577]">Kecamatan</dt>
+                <dd className="font-semibold text-[#0F2938] sm:text-right">
+                  {APP_CONFIG.developer.district}
+                </dd>
+              </div>
+              <div className="border-t border-[#CBE0E8]/70 pt-2 flex flex-col sm:flex-row sm:justify-between gap-0.5">
+                <dt className="text-[#476577]">Kabupaten</dt>
+                <dd className="font-semibold text-[#0F2938] sm:text-right">
+                  {APP_CONFIG.developer.regency}
+                </dd>
+              </div>
+            </dl>
+
+            <p className="text-xs text-[#476577] leading-relaxed">
+              Media pembelajaran interaktif STEM &amp; Lab Maya untuk mata pelajaran{' '}
+              {APP_CONFIG.subject} ({APP_CONFIG.gradeLevel}).
+            </p>
+
+            <div className="flex justify-end">
+              <button
+                type="button"
+                onClick={() => setShowDeveloper(false)}
                 className="px-5 py-2.5 rounded-xl bg-[#0284C7] text-white text-sm font-semibold min-h-[42px]"
               >
                 Tutup
