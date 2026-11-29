@@ -59,6 +59,7 @@ export const APP_CONFIG = {
       imageSrc: '/src/assets/images/fish_ikan_lele_1795920687368.jpg',
       tagline: 'Tangguh di Lahan Sempit & Ember/Galon Bekas',
       oxygenNeed: 'Toleran oksigen rendah (≥ 3,0 mg/L)',
+      idealDensity: '≤ 0,8 ekor/liter (misal ± 48–60 ekor untuk 60–80 L)',
       harvestTime: '± 2,5 – 3 bulan',
       feedType: 'Omnivora / karnivora (pelet protein tinggi)',
       facts: [
@@ -73,6 +74,7 @@ export const APP_CONFIG = {
       imageSrc: '/src/assets/images/fish_ikan_nila_1795920688379.jpg',
       tagline: 'Daging Tebal & Pertumbuhan Cepat',
       oxygenNeed: 'Butuh oksigen baik (≥ 4,5 mg/L)',
+      idealDensity: '≤ 0,4 ekor/liter (misal 40 ekor per 100 L beraerator)',
       harvestTime: '± 4 – 5 bulan',
       feedType: 'Omnivora cenderung herbivora (pelet & tumbuhan air)',
       facts: [
@@ -87,6 +89,7 @@ export const APP_CONFIG = {
       imageSrc: '/src/assets/images/fish_ikan_gurame_1795920688520.jpg',
       tagline: 'Bernilai Ekonomi Tinggi, Butuh Ruang Luas',
       oxygenNeed: 'Butuh air tenang & jernih (≥ 4,5 mg/L)',
+      idealDensity: '≤ 0,25 ekor/liter (butuh ruang gerak lebih luas)',
       harvestTime: '± 6 – 8 bulan',
       feedType: 'Herbivora / omnivora (daun talas, kangkung, pelet)',
       facts: [
@@ -100,42 +103,42 @@ export const APP_CONFIG = {
   containerCards: [
     {
       id: 'budikdamber',
-      name: 'Ember atau Galon Bekas (60–80 L)',
+      name: 'Ember atau Galon Bekas (20–80 L)',
       imageSrc: '/src/assets/images/wadah_ember_galon_1795921048402.jpg',
-      capacity: '60 – 80 liter air',
+      capacity: '20 – 80 liter air (Kapasitas Kecil)',
       costTier: 'Sangat Hemat (Rp65.000 – Rp95.000)',
       bestFor: 'Ikan Lele (bisa dipadu tanaman kangkung di atasnya)',
       pros: 'Ringkas, mudah dipindah, hemat air, bisa panen sayur sekaligus.',
-      cons: 'Volume kecil sehingga air cepat keruh bila pakan berlebih.',
+      cons: 'Volume paling kecil sehingga air cepat keruh bila pakan berlebih.',
+    },
+    {
+      id: 'akuarium',
+      name: 'Akuarium Kaca / Bak Plastik (80–150 L)',
+      imageSrc: '/src/assets/images/wadah_akuarium_bak_besar_1795929212824.jpg',
+      capacity: '80 – 150 liter air (Kapasitas Sedang)',
+      costTier: 'Menengah (Rp150.000 – Rp320.000)',
+      bestFor: 'Ikan Lele atau Nila skala uji coba & pengamatan pertumbuhan',
+      pros: 'Lebih lega dari ember/galon dan mudah diamati, cocok untuk sudut selasar sekolah.',
+      cons: 'Akuarium kaca rawan pecah di luar ruangan dan butuh dudukan yang rata serta kuat.',
     },
     {
       id: 'kolam_terpal',
       name: 'Kolam Terpal Mini (1 × 1 × 0,5 m)',
       imageSrc: '/src/assets/images/wadah_kolam_terpal_1795921049128.jpg',
-      capacity: '200 – 450 liter air',
+      capacity: '200 – 450 liter air (Kapasitas Paling Besar)',
       costTier: 'Terjangkau (Rp140.000 – Rp210.000)',
-      bestFor: 'Ikan Lele atau Ikan Nila (dengan aerator)',
-      pros: 'Kapasitas lebih luas untuk panen bersama di sekolah, jauh lebih murah daripada kolam semen.',
-      cons: 'Memerlukan rangka bambu/pipa/kayu yang kokoh menahan tekanan air.',
-    },
-    {
-      id: 'akuarium',
-      name: 'Akuarium Kaca / Bak Plastik',
-      imageSrc: '/src/assets/images/wadah_akuarium_bak_1795921050272.jpg',
-      capacity: '40 – 120 liter air',
-      costTier: 'Menengah – Tinggi (Rp150.000 – Rp350.000)',
-      bestFor: 'Pengamatan benih / ikan hias atau skala uji coba kecil',
-      pros: 'Ikan mudah diamati dari samping secara langsung.',
-      cons: 'Kaca mudah pecah di luar ruangan dan perubahan suhu air lebih cepat.',
+      bestFor: 'Ikan Lele atau Ikan Nila (dengan aerator) untuk panen bersama',
+      pros: 'Kapasitas air paling luas di lahan sempit dan jauh lebih murah daripada kolam semen.',
+      cons: 'Memerlukan rangka bambu/pipa/kayu yang kokoh untuk menahan tekanan air.',
     },
   ],
 
   waterFactors: [
     {
       title: 'Padat Tebar (ekor/liter)',
-      formula: 'Padat Tebar = Jumlah Benih ÷ Volume Air',
+      formula: 'Rumus: Jumlah Benih ÷ Volume Air | Ideal: Lele ≤ 0,8 · Nila ≤ 0,4 ek/L',
       summary:
-        'Menunjukkan kepadatan ikan dalam tiap liter air. Semakin tinggi padat tebar, semakin ketat persaingan ruang gerak dan oksigen.',
+        'Menunjukkan kepadatan ikan tiap liter air. Untuk pemula di lahan sempit, padat tebar ideal Lele maksimal 0,8 ekor/liter (± 48–60 ekor di wadah 60–80 L), sedangkan Nila maksimal 0,4 ekor/liter (40 ekor per 100 L) agar ikan tidak stres berebut oksigen.',
     },
     {
       title: 'Oksigen Terlarut / DO (mg/L)',
@@ -418,6 +421,14 @@ export const APP_CONFIG = {
       meaning:
         'Cairan berisi bakteri pengurai menguntungkan yang membantu mengurai sisa pakan dan kotoran ikan di dasar air agar kadar amonia tidak cepat melonjak.',
       idealRange: 'Diberikan terukur sesuai aturan kemasan saat persiapan air',
+    },
+    {
+      term: 'Pelet (Pakan Ikan)',
+      fullName: 'Pakan Buatan Berbentuk Butiran Kering',
+      category: 'Alat & Sistem',
+      meaning:
+        'Pakan ikan buatan pabrik berbentuk butiran padat yang mengandung protein, karbohidrat, lemak, vitamin, dan mineral. Tersedia jenis pelet apung agar mudah dipantau; jika berlebihan, sisa pelet membusuk menjadi amonia.',
+      idealRange: 'Diberikan terukur sekitar 2–4% bobot tubuh ikan per hari',
     },
     {
       term: 'Arborescent',

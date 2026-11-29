@@ -156,6 +156,10 @@ export const Mission2Concept: React.FC<Mission2ConceptProps> = ({
                       {fish.oxygenNeed}
                     </p>
                     <p>
+                      <strong className="text-[#0F2938]">Padat Tebar Ideal:</strong>{' '}
+                      {fish.idealDensity}
+                    </p>
+                    <p>
                       <strong className="text-[#0F2938]">Masa Panen:</strong>{' '}
                       {fish.harvestTime}
                     </p>

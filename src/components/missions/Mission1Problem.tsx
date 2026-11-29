@@ -55,7 +55,8 @@ export const Mission1Problem: React.FC<Mission1ProblemProps> = ({
               <strong className="font-semibold">1,5 m × 1,5 m</strong>, kelas VII-A mencoba
               memelihara ikan dalam sebuah ember plastik bervolume air <strong>60 liter</strong>.
               Karena ingin panen banyak sekaligus, mereka langsung memasukkan{' '}
-              <strong>150 ekor benih ikan nila</strong> dan menabur pelet banyak-banyak pagi dan
+              <strong>150 ekor benih ikan nila</strong> dan menabur <strong>pelet</strong> (pakan
+              ikan buatan berbentuk butiran kecil kering yang kaya nutrisi) banyak-banyak pagi dan
               sore tanpa memasang aerator.
             </p>
             <p>
@@ -63,6 +64,13 @@ export const Mission1Problem: React.FC<Mission1ProblemProps> = ({
               Ikan-ikan tampak sering muncul ke permukaan sambil megap-megap, sebagian lemas, dan
               beberapa ekor mulai mati.
             </p>
+            <div className="bg-[#F4F9FB] border border-[#CBE0E8] rounded-xl p-3.5 text-xs sm:text-sm text-[#476577]">
+              <strong className="text-[#0F2938]">Info Istilah · Apa itu Pelet?</strong>{' '}
+              Pelet adalah pakan ikan buatan pabrik berbentuk butiran kering padat yang mengandung
+              protein, karbohidrat, lemak, serta vitamin untuk pertumbuhan ikan. Jika ditabur
+              berlebihan, sisa pelet yang tidak habis dimakan akan tenggelam dan membusuk di dasar
+              wadah sehingga menghasilkan racun amonia.
+            </div>
             <div className="bg-amber-50 border border-amber-200 rounded-xl p-4">
               <p className="text-sm font-semibold text-amber-900">
                 Pertanyaan Pemantik:

@@ -63,11 +63,11 @@
       border-radius: 12px;
       padding: 14px;
     }
-    h1, h2, h3 { font-family: "Bricolage Grotesque", system-ui, sans-serif; margin: 0 0 8px; line-height: 1.18; letter-spacing: -0.02em; }
-    h1 { font-size: 2rem; font-weight: 800; }
-    .hero-split { display: grid; grid-template-columns: 1fr; gap: 20px; align-items: center; }
-    @media (min-width: 900px) { .hero-split { grid-template-columns: 5fr 7fr; } h1 { font-size: 2.35rem; } }
-    .hero-visual { width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: #E0F2FE; }
+    h1, h2, h3 { font-family: "Bricolage Grotesque", system-ui, sans-serif; margin: 0 0 8px; line-height: 1.14; letter-spacing: -0.02em; }
+    h1 { font-size: 1.875rem; font-weight: 800; text-shadow: 0 1px 2px rgba(15, 41, 56, 0.14); }
+    .hero-split { display: grid; grid-template-columns: 1fr; gap: 18px; align-items: center; }
+    .hero-visual { width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); background: #E0F2FE; order: -1; }
+    @media (min-width: 900px) { .hero-split { grid-template-columns: 5fr 7fr; gap: 24px; } .hero-visual { order: 2; } h1 { font-size: 2.75rem; } }
     .hero-visual img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .mascot-avatar { width: 78px; height: 92px; border-radius: 12px; background: #fff; border: 1px solid #BAE6FD; padding: 4px; flex-shrink: 0; overflow: hidden; display: flex; align-items: center; justify-content: center; }
     .mascot-avatar img { width: 100%; height: 100%; object-fit: contain; display: block; }
@@ -339,6 +339,7 @@
       { term: "Aerator", full: "Pompa Gelembung Udara", desc: "Alat untuk meniupkan udara ke dasar air guna menambah oksigen terlarut (DO) dan sirkulasi." },
       { term: "Akuaponik", full: "Akuakultur + Hidroponik", desc: "Budi daya ikan dipadu tanaman (misal kangkung) di atas wadah agar akar menyerap zat hara kotoran ikan." },
       { term: "EM4 / Probiotik", full: "Effective Microorganisms 4", desc: "Bakteri baik pengurai sisa pakan & kotoran agar amonia tidak cepat melonjak." },
+      { term: "Pelet (Pakan Ikan)", full: "Pakan Buatan Berbentuk Butiran Kering", desc: "Pakan ikan buatan pabrik berbentuk butiran kering padat nutrisi. Sisa pelet berlebih yang tidak dimakan akan membusuk menjadi racun amonia." },
       { term: "Arborescent", full: "Organ Pernapasan Tambahan Lele", desc: "Alat bantu napas ikan lele untuk menghirup oksigen langsung dari udara." },
       { term: "Labirin", full: "Organ Pernapasan Tambahan Gurame", desc: "Selaput lipatan pada ikan gurame untuk mengambil oksigen udara permukaan." }
     ]
@@ -509,7 +510,7 @@
 
     if (state.step === 0) {
       root.innerHTML = `
-        <div class="card">
+        <div id="mission-0-hero-container" class="card">
           <div class="hero-split">
             <div>
               <div class="muted">${APP_CONFIG.subject} · ${APP_CONFIG.gradeLevel}</div>
@@ -557,7 +558,8 @@
         <div class="card">
           <div class="muted">Misi 1 · Temukan Masalah</div>
           <h2>Misteri Ikan Cepat Stres di Sudut Sekolah</h2>
-          <p>Di lahan sempit <strong>1,5 m × 1,5 m</strong>, kelas VII-A mengisi ember <strong>60 liter</strong> dengan <strong>150 ekor benih nila</strong> tanpa aerator dan menabur pelet banyak sekali. Tiga hari kemudian air keruh berbau dan ikan megap-megap di permukaan.</p>
+          <p>Di lahan sempit <strong>1,5 m × 1,5 m</strong>, kelas VII-A mengisi ember <strong>60 liter</strong> dengan <strong>150 ekor benih nila</strong> tanpa aerator dan menabur <strong>pelet</strong> (pakan ikan buatan berbentuk butiran kering kaya nutrisi) banyak sekali. Tiga hari kemudian air keruh berbau dan ikan megap-megap di permukaan.</p>
+          <div class="soft-box" style="margin-top:10px; font-size:0.9rem;"><strong>Info Istilah · Apa itu Pelet?</strong> Pelet adalah pakan ikan buatan pabrik berbentuk butiran padat nutrisi. Sisa pelet yang tidak habis termakan akan mengendap di dasar wadah dan membusuk menjadi racun amonia.</div>
           <div class="alert alert-warn"><strong>Pertanyaan Pemantik:</strong> Mengapa benih terlalu padat dan pakan berlebih membuat ikan cepat stres?</div>
         </div>
         ${bangNilaHtml("Tuliskan pertanyaan penyelidikan dan dugaan awalmu (hipotesis). Nanti kita buktikan di Lab Maya!")}
@@ -591,18 +593,18 @@
     else if (state.step === 2) {
       const tabContent = state.m2.tab === "ikan"
         ? `<div class="grid-3">
-            <div class="soft-box"><h3>Ikan Lele</h3><p class="muted">Toleran O₂ rendah (≥ 3 mg/L) karena punya organ <em>arborescent</em>. Cocok di ember/galon bekas, panen ± 2,5–3 bulan.</p></div>
-            <div class="soft-box"><h3>Ikan Nila</h3><p class="muted">Butuh O₂ lebih tinggi (≥ 4,5 mg/L). Cocok di kolam terpal mini beraerator, panen ± 4–5 bulan.</p></div>
-            <div class="soft-box"><h3>Ikan Gurame</h3><p class="muted">Butuh ruang luas &amp; air stabil, masa panen lebih lama (± 6–8 bulan).</p></div>
+            <div class="soft-box"><h3>Ikan Lele</h3><p class="muted">Toleran O₂ rendah (≥ 3 mg/L) karena punya organ <em>arborescent</em>. Padat tebar ideal ≤ 0,8 ek/L, panen ± 2,5–3 bulan.</p></div>
+            <div class="soft-box"><h3>Ikan Nila</h3><p class="muted">Butuh O₂ lebih tinggi (≥ 4,5 mg/L). Padat tebar ideal ≤ 0,4 ek/L di kolam beraerator, panen ± 4–5 bulan.</p></div>
+            <div class="soft-box"><h3>Ikan Gurame</h3><p class="muted">Butuh ruang luas (≤ 0,25 ek/L) &amp; air stabil, masa panen lebih lama (± 6–8 bulan).</p></div>
           </div>`
         : state.m2.tab === "wadah"
           ? `<div class="grid-3">
-              <div class="soft-box"><h3>Ember atau Galon Bekas (60–80 L)</h3><p class="muted">Sangat hemat biaya dan lahan, cocok untuk lele + kangkung akuaponik.</p></div>
-              <div class="soft-box"><h3>Kolam Terpal Mini (200–450 L)</h3><p class="muted">Lebih lega untuk panen bersama di sekolah, cocok untuk lele atau nila beraerator.</p></div>
-              <div class="soft-box"><h3>Akuarium (40–120 L)</h3><p class="muted">Mudah diamati dari samping, tetapi suhu cepat berubah &amp; mudah pecah di luar.</p></div>
+              <div class="soft-box"><h3>Ember atau Galon Bekas (20–80 L)</h3><p class="muted">Kapasitas kecil; sangat hemat biaya dan lahan, cocok untuk lele + kangkung akuaponik.</p></div>
+              <div class="soft-box"><h3>Akuarium Kaca / Bak Plastik (80–150 L)</h3><p class="muted">Kapasitas sedang; lebih lega dari ember dan mudah diamati, cocok untuk uji coba di selasar sekolah.</p></div>
+              <div class="soft-box"><h3>Kolam Terpal Mini (200–450 L)</h3><p class="muted">Kapasitas paling besar; lega untuk panen bersama di sekolah, cocok untuk lele atau nila beraerator.</p></div>
             </div>`
           : `<div class="grid-2">
-              <div class="soft-box"><h3>Padat Tebar</h3><p class="mono" style="font-size:0.85rem;">D = Jumlah Benih ÷ Volume Air (ekor/L)</p><p class="muted">Terlalu padat memicu stres dan persaingan oksigen.</p></div>
+              <div class="soft-box"><h3>Padat Tebar</h3><p class="mono" style="font-size:0.85rem;">D = Jumlah Benih ÷ Volume Air | Ideal: Lele ≤ 0,8 · Nila ≤ 0,4 ek/L</p><p class="muted">Terlalu padat memicu stres dan persaingan oksigen. Contoh: untuk wadah 80 L, tebar maksimal ± 60 lele atau 30 nila.</p></div>
               <div class="soft-box"><h3>Oksigen (DO) &amp; Amonia (NH₃)</h3><p class="muted">Aerator menambah DO. Pakan berlebih membusuk menaikkan amonia beracun (&gt; 0,25 mg/L berbahaya).</p></div>
             </div>`;
 
